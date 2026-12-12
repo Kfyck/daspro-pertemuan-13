@@ -146,7 +146,7 @@ for (int i = 0; i < audience[2].length; i++) {
     System.out.println(audience[2][i]);
 }
 ```
-9. a
+9. 
 ```java
 System.out.println("Audience in row 3:");
 
@@ -204,47 +204,181 @@ public class CinemaWithScanner15 {
 }
 ```
 ### Question
-1. Explain the function of the variables i and j in the program.
-2. How many times are the outer loop, the inner loop, and the statement print("*")
-executed for rows = 4 and columns = 7?
-3. What happens if the bounds of the outer and inner loops are swapped (the outer loop
-uses columns and the inner loop uses rows)? Use rows = 3 and columns = 6 to explain.
-4. Explain the effect of removing System.out.println(); after the inner loop.
-5. Modify the program so that the printed character is #, then commit and push the changes
-to GitHub.
+![description](foto/image.png)
 ### Answer
-1. i is the outer loop counter that controls the number of rows.
-  j is the inner loop counter that controls the number of stars in each row, corresponding to the number of columns.
-2. outer loop: 4 times, inner loop: 28, print("*"): 28 times
-3. The program prints 6 rows with 3 stars per row instead of 3 rows with 6 stars per row. The rectangle's dimensions are reversed.
-4. All stars are printed on the same line because the cursor does not move to a new line after each row.
+1. No. Elements can be filled in any order because each element can be accessed directly using its row and column indexes.
+2. 
 ```java
-5. System.out.print("#");
+import java.util.Scanner;
+
+public class CinemaWithScanner15 {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String[][] audience = new String[4][2];
+
+        int choice;
+
+        do {
+
+            System.out.println("\n=== CINEMA MENU ===");
+            System.out.println("1. Enter audience data");
+            System.out.println("2. Show audience list");
+            System.out.println("3. Exit");
+            System.out.print("Choose menu: ");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter row (1-4): ");
+                    int row = sc.nextInt();
+
+                    System.out.print("Enter column (1-2): ");
+                    int col = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter audience name: ");
+                    String name = sc.nextLine();
+
+                    if (row >= 1 && row <= 4 &&
+                        col >= 1 && col <= 2) {
+
+                        audience[row - 1][col - 1] = name;
+
+                        System.out.println("Data saved.");
+
+                    } else {
+
+                        System.out.println("Invalid seat.");
+                    }
+
+                    break;
+
+                case 2:
+
+                    System.out.println("\n=== AUDIENCE LIST ===");
+
+                    for (int i = 0; i < audience.length; i++) {
+
+                        for (int j = 0;
+                             j < audience[i].length; j++) {
+
+                            System.out.print(
+                                (audience[i][j] == null
+                                    ? "***" : audience[i][j])
+                                + "\t"
+                            );
+                        }
+
+                        System.out.println();
+                    }
+
+                    break;
+
+                case 3:
+
+                    System.out.println("Exiting program.");
+                    break;
+
+                default:
+
+                    System.out.println("Invalid menu choice.");
+            }
+
+        } while (choice != 3);
+
+        sc.close();
+    }
+}
+```
+3. 
+```java
+if (row >= 1 && row <= audience.length &&
+    col >= 1 && col <= audience[row - 1].length) {
+
+    audience[row - 1][col - 1] = name;
+
+    System.out.println("Data saved.");
+
+} else {
+
+    System.out.println("Invalid row or column number.");
+}
+```
+4. 
+```java
+boolean validSeat = false;
+
+while (!validSeat) {
+
+    System.out.print("Enter row (1-4): ");
+    int row = sc.nextInt();
+
+    System.out.print("Enter column (1-2): ");
+    int col = sc.nextInt();
+    sc.nextLine();
+
+    if (row < 1 || row > audience.length ||
+        col < 1 || col > audience[row - 1].length) {
+
+        System.out.println("Invalid seat. Try again.");
+
+    } else if (audience[row - 1][col - 1] != null) {
+
+        System.out.println(
+            "Seat already occupied. Choose another seat."
+        );
+
+    } else {
+
+        System.out.print("Enter audience name: ");
+        String name = sc.nextLine();
+
+        audience[row - 1][col - 1] = name;
+
+        System.out.println("Data saved.");
+
+        validSeat = true;
+    }
+}
+```
+5.
+```java
+for (int i = 0; i < audience.length; i++) {
+
+    for (int j = 0; j < audience[i].length; j++) {
+
+        if (audience[i][j] == null) {
+            System.out.print("***\t");
+        } else {
+            System.out.print(audience[i][j] + "\t");
+        }
+    }
+
+    System.out.println();
+}
 ```
 ## Experiment 3
 ```java
-import java.util.Scanner;
-public class Triangle15 {
+import java.util.Arrays;
+public class Numbers15 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter the value of n = ");
-        int n = sc.nextInt();
-        int i = 1;
-        while (i <= n) {
-            //System.out.print("[i" + i +"]");
-            int j = 0;
-            while (j < n - i + 1) {
-                System.out.print("*");
-                j++;
+        int[][] myNumbers = new int[3][];
+        myNumbers[0] = new int[5];
+        myNumbers[1] = new int[3];
+        myNumbers[2] = new int[1];
+        for(int i = 0; i < myNumbers.length; i++){
+            System.out.print(Arrays.toString(myNumbers[i]));
         }
-        System.out.println();
-        i++;
-        }
-        sc.close();
     }
-```
-
 }
+```
 ### Question
 1. Identify the mismatches in the initial output, and at least two fixes needed to produce a
 nested triangle pattern.
