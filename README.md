@@ -380,182 +380,229 @@ public class Numbers15 {
 }
 ```
 ### Question
-1. Identify the mismatches in the initial output, and at least two fixes needed to produce a
-nested triangle pattern.
-2. Explain the roles of the variables i and j. Why must the value of j be reset to 0 in every
-iteration of the outer loop? What happens if j is not reset?
-3. Explain the changes to the initialization, the condition, and the update of the outer loop
-that are needed to form the inverted triangle.
+![description](foto/image.png)
 ### Answer
-1. The outer loop starts at i = 0, causing an empty first row.,The outer loop uses i <= n, causing \(n+1\) iterations.,There is no System.out.println(); after the inner loop, so all stars appear on one line.
-2. i controls the current row number.j counts the stars printed in the current row.j must be reset to 0 so each row starts counting stars from the beginning.
-3. For the inverted triangle, initialize i to n, use the condition i >= 1, and decrease i by one after every row. This makes the number of stars decrease from n to 1.
+1. Arrays.toString() converts the elements of a one-dimensional array into a readable String representation.
+2. The output will display the memory reference of each inner array instead of displaying its actual elements. This happens because myNumbers is a two-dimensional array, meaning its elements are references to other arrays.
+Arrays.toString() only converts the outer array into a String and does not recursively display the contents of its inner arrays.
+3.
+- Arrays.toString() displays the references of the inner arrays.
+- Arrays.deepToString() displays the actual contents of all nested arrays.
+- deepToString() is needed because it recursively processes nested arrays, making it suitable for displaying multidimensional arrays.
+4. The default value of an integer array element in Java is 0.
+5. 
+```java
+for (int i = 0; i < myNumbers.length; i++) {
+
+    System.out.println("Length of row " + (i + 1)
+        + ": " + myNumbers[i].length);
+}
+```
+The result shows that each row has a different number of columns.
+
+6. No. The length of an individual array cannot be changed after it has been instantiated.
+However, in a jagged array, we can replace an existing row with a new array that has a different length.
+7. The number of rows remains 3, while the length of the first row changes from 5 to 7.
+This happens because the outer array still contains three row references, but the first reference now points to a new array with seven elements.
 ## Experiment 4
 ```java
 import java.util.Scanner;
-
-public class GroupScore15 {
+public class SIAKAD15 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter the number of groups : ");
-        int numGroups = sc.nextInt();
-        System.out.print("Enter the number of graders: ");
-        int numGraders = sc.nextInt();
-        if (numGroups <= 0 || numGraders <= 0) {
-            System.out.println("Groups and graders must be > 0.");
-        } else {
-            int grupNo = 1;
-            double highestAverage = -1;
-            int bestGroup = 0;
-            while(grupNo <= numGroups){
-                System.out.println("Group" + grupNo);
-                double totalScore = 0;
-                for (int j = 1; j <= numGraders; j++) {
-                    int score;
-                    do {
-                        System.out.print(" Score from Grader " + j + ": ");
-                         score = sc.nextInt();
-                        if (score < 0 || score > 100) {
-                             System.out.println(" Score must be 0-100. Retry!");
-                        }
-                    } while (score < 0 || score > 100);
-                    totalScore += score;
-                }
-                double averageScore = totalScore / numGraders;
-                System.out.println("Group " + grupNo + ": average score = " + averageScore);
-                if (averageScore > highestAverage) {
-                    highestAverage = averageScore;
-                    bestGroup = grupNo;
-                }
-                grupNo++;
+        int [][] scores = new int[4][3];
+        for(int i = 0; i < scores.length; i ++){
+            System.out.println("Enter scores student no. " + (i + 1) + ": ");
+            double totalPerStudent = 0;
+
+            for(int j = 0; j < scores[i].length; j++){
+                System.out.print("Scores for course " + (j+1) + ": ");
+                scores[i][j] = sc.nextInt();
+                totalPerStudent += scores[i][j];
             }
-            System.out.println("==============================");
-            System.out.println("Best group : " + bestGroup);
-            System.out.println("Highest average : " + highestAverage);
+            System.out.println("Avarage score: " + totalPerStudent / scores[i].length);
+        }
+        System.out.println("\n===========================================================");
+        System.out.println("avarage score of each course: ");
+
+        for(int j = 0; j < scores[0].length; j++){
+            double totalPerCourse = 0;
+
+            for(int i = 0; i < scores.length; i++){
+                totalPerCourse += scores[i][j];
+            }
+            System.out.println("Course " + (j + 1) + ": " + totalPerCourse / scores.length);
         }
     }
 }
 ```
 ### Question
 1. Why must totalScore be reset inside the outer loop, but highestAverage must not
-be reset for each group?
-2. For 3 groups and 2 graders (without any invalid input), how many times is the body of the
-FOR loop executed in total?
-3. What happens if totalScore is declared as int and the average is calculated using
-integer division? Give an example of values.
-4. Why is highestAverage given the initial value -1 rather than 0? Give an example of
-input that produces a wrong result if the initial value were 0.
-5. This program has three levels of loops. Name each type of loop and its role.
+What if the number of students and the number of courses change? Modify the SIAKAD
+program so that both numbers can be decided while the program runs.
 ### Answer
-1. totalScore must be reset to 0 for every group because it stores only the scores of the current group. highestAverage must retain its value so the program can compare the average of each new group against the highest average found so far.
-2. 6 times, because each of the 3 groups receives scores from 2 graders.
-3. Integer division discards the decimal part of the result. For example, if the scores are 80 and 81 The correct average is 80.5, but integer division produces 80.
-4. The initial value of -1 ensures that the first group's average is recorded even if every group receives a score of 0. If highestAverage starts at 0 and all groups receive 0, the condition averageScore > highestAverage is never true.
-5. Outer WHILE loop: Processes each group. Middle FOR loop: Processes each grader's score for the current group. Inner DO-WHILE loop: Repeats score input until a valid score between 0 and 100 is entered.
+1. The program should receive the number of students and courses through Scanner before creating the array.
+The array size should be based on the values entered by the user.
+```java
+
+import java.util.Scanner;
+
+public class SIAKAD15 {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int numStudents = sc.nextInt();
+
+        System.out.print("Enter number of courses: ");
+        int numCourses = sc.nextInt();
+
+        if (numStudents <= 0 || numCourses <= 0) {
+            System.out.println("Invalid array size.");
+            sc.close();
+            return;
+        }
+
+        int[][] scores = new int[numStudents][numCourses];
+
+        for (int i = 0; i < scores.length; i++) {
+
+            System.out.println(
+                "\nEnter scores for student no. " + (i + 1)
+            );
+
+            for (int j = 0; j < scores[i].length; j++) {
+
+                System.out.print(
+                    "Score for course " + (j + 1) + ": "
+                );
+
+                scores[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println("\n=== STUDENT AVERAGES ===");
+
+        for (int i = 0; i < scores.length; i++) {
+
+            double totalPerStudent = 0;
+
+            for (int j = 0; j < scores[i].length; j++) {
+
+                totalPerStudent += scores[i][j];
+            }
+
+            double average = totalPerStudent / scores[i].length;
+
+            System.out.println("Student " + (i + 1)
+                + " average: " + average);
+        }
+
+        System.out.println("\n=== COURSE AVERAGES ===");
+
+        for (int j = 0; j < scores[0].length; j++) {
+
+            double totalPerCourse = 0;
+
+            for (int i = 0; i < scores.length; i++) {
+
+                totalPerCourse += scores[i][j];
+            }
+
+            double average = totalPerCourse / scores.length;
+
+            System.out.println("Course " + (j + 1)
+                + " average: " + average);
+        }
+
+        sc.close();
+    }
+}
+```
 ## Assignment
 ### Assignment 1
 ```java
 import java.util.Scanner;
-public class Task1_15 {
+public class assigment1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter the value of n: ");
-        int n = sc.nextInt();
 
-        int totalNum = 0;
+        int[][] survey = new int[10][6];
 
-        for(int i = 1; i <= n; i++ ){
-            for(int j = 1; j <= i; j++ ){
-                if(j > 1){
-                    System.out.print(" ");
-                }
-                System.out.print(j);
-                totalNum++;
-            }
-            System.out.println();
-        }
-        System.out.println("Total number: " + totalNum);
-        sc.close();
-    }
-}
-```
-### Assignment 2
-```java
-import java.util.Scanner;
-public class Task2_15 {
+        double totalScore = 0;
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter the value of n: ");
-        int n = sc.nextInt();
+        System.out.println("===== SURVEY INPUT =====");
 
-        int totalNum = 0;
-
-        for(int i = 1; i <= n; i++){
-            for(int j = 1; j <= n; j++){
-            int result = i * j;
-            System.out.printf("%4d", result);
-            totalNum += result;
-            }
-            System.out.println();
-        }
-        System.out.print("Total of all number: " + totalNum);
-    }
-}
-```
-### Assignment 3
-```java
-import java.util.Scanner;
-public class Task3_15 {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter the number of store: ");
-        int storenum = sc.nextInt();
-
-        if(storenum < 1){
-            System.out.println("The number of store at least  1");
-        }else{
-            int totalItem = 0;
-            int maxItem = -1;
-            int bestStore = 1;
-            for(int store = 1; store <= storenum; store++){
-                System.out.print("Enter the number of customer " + store +": ");
-                int cusStore = sc.nextInt();
-                while(cusStore < 0){
-                    System.out.println("Number of customer cannot be negative");
-                    cusStore = sc.nextInt();
-                }
-
-                int item = 0;
-
-                for(int cust = 1; cust <= cusStore; cust++){
-                    System.out.print("Enter the number of item for customer " + cust +": ");
-                    int sItem = sc.nextInt();
-                    while(sItem < 0){
-                        System.out.println("Number of item cannot be negative");
-                        sItem = sc.nextInt();
+        for (int i = 0; i < survey.length; i++) {
+            System.out.println("\nRespondent " + (i + 1));
+            for (int j = 0; j < survey[i].length; j++) {
+                int score;
+                do {
+                    System.out.print("Question " + (j + 1) + " (1-5): ");
+                    score = sc.nextInt();
+                    if (score < 1 || score > 5) {
+                        System.out.println("Invalid score! Enter 1-5.");
                     }
-                    item += sItem;
-                }
 
-                System.out.println("store " + store + "-customer: " + cusStore + ", total item " + item);
-                
-                totalItem += item;
+                } while (score < 1 || score > 5);
 
-                if(item > maxItem){
-                    maxItem = item;
-                    bestStore = store;
-                }
-
+                survey[i][j] = score;
+                totalScore += score;
             }
-            System.out.println("===============================");
-            System.out.println("Total item accros all store: " + totalItem);
-            System.out.println("Store with the most item: " + bestStore);
-
-           
         }
-        sc.close();
 
+        System.out.println("\n===== AVERAGE PER RESPONDENT =====");
+
+        for (int i = 0; i < survey.length; i++) {
+            int sum = 0;
+
+            for (int j = 0; j < survey[i].length; j++) {
+                sum += survey[i][j];
+            }
+
+            double average = (double) sum / survey[i].length;
+
+            System.out.println("Respondent " + (i + 1) + ": " + average);
+        }
+
+        System.out.println("\n===== AVERAGE PER QUESTION =====");
+
+        for (int j = 0; j < survey[0].length; j++) {
+            int sum = 0;
+
+            for (int i = 0; i < survey.length; i++) {
+                sum += survey[i][j];
+            }
+
+            double average = (double) sum / survey.length;
+
+            System.out.println(
+                "Question " + (j + 1) + ": " + average
+            );
+        }
+
+        double overallAverage = totalScore / (survey.length * survey[0].length);
+        System.out.println("\n===== OVERALL AVERAGE =====");
+        System.out.println("Overall Average: " + overallAverage);
+
+        sc.close();
     }
 }
 ```
+## reflection
+1. Name two real-world situations that can be modeled with a 2-dimensional array, and
+explain what the rows and columns represent.
+2. What is the main difference between a square 2-dimensional array and a jagged array?
+Give one example use case for each.
+3. In which part of this jobsheet did you make index mistakes most often? How can you
+prevent them?
+### answer
+1. student grade management system, cinema seting management system
+2. A square 2-dimensional array has the same number of rows and columns, while a jagged array has rows with different numbers of columns.
+Examples:
+- Square array: A 3 × 3 matrix used in mathematical calculations or board games.
+- Jagged array: A student attendance system where different classes have different numbers of students.
+3. The most common index mistakes occurred when accessing elements in a 2-dimensional array, especially when confusing row indexes with column indexes or using indexes outside the valid range.
+These mistakes can be prevented by remembering that Java array indexes start from zero, checking array dimensions using .length, and using nested loops with the correct row and column limits.
