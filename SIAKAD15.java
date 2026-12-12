@@ -1,0 +1,29 @@
+import java.util.Scanner;
+public class SIAKAD15 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int [][] scores = new int[4][3];
+        for(int i = 0; i < scores.length; i ++){
+            System.out.println("Enter scores student no. " + (i + 1) + ": ");
+            double totalPerStudent = 0;
+
+            for(int j = 0; j < scores[i].length; j++){
+                System.out.print("Scores for course " + (j+1) + ": ");
+                scores[i][j] = sc.nextInt();
+                totalPerStudent += scores[i][j];
+            }
+            System.out.println("Avarage score: " + totalPerStudent / scores[i].length);
+        }
+        System.out.println("\n===========================================================");
+        System.out.println("avarage score of each course: ");
+
+        for(int j = 0; j < scores[0].length; j++){
+            double totalPerCourse = 0;
+
+            for(int i = 0; i < scores.length; i++){
+                totalPerCourse += scores[i][j];
+            }
+            System.out.println("Course " + (j + 1) + ": " + totalPerCourse / scores.length);
+        }
+    }
+}
