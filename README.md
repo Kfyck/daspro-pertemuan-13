@@ -204,7 +204,7 @@ public class CinemaWithScanner15 {
 }
 ```
 ### Question
-![description](foto/image.png)
+![description](foto/Capture1.png)
 ### Answer
 1. No. Elements can be filled in any order because each element can be accessed directly using its row and column indexes.
 2. 
